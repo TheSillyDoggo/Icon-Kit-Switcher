@@ -214,6 +214,9 @@ bool IconSelectLayer::setup(std::string const& text)
 
 IconSelectLayer::~IconSelectLayer()
 {
+    if (instance == this)
+        instance = nullptr;
+
     for (auto icon : icons)
     {
         delete icon;
