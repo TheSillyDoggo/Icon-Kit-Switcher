@@ -1,9 +1,11 @@
+# v1.1.3
+- fixed memroy leak
+- Port to 2.2091
+
 # v1.1.2
 
 - Fixed Memory Leak -Alphalaneous
 - Change to use geode::Notification -Alphalaneous
-- fixed memroy leak
-- Port to 2.2091
 
 # v1.1.0
 
