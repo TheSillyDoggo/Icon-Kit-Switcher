@@ -103,7 +103,7 @@ void IconSelectLayer::onNew(CCObject* sender) {
     CCScene::get()->addChild(TextAlertPopup::create("You've already added this icon kit", 0.5f, 0.6f, 150, ""), 9999999);
 }
 
-void IconSelectLayer::textChanged(CCTextInputNode* p0)
+void IconSelectLayer::textChanged(CCTextInputNode*)
 {
     if (searchBar->getString().size() != 0)
     {
@@ -158,10 +158,12 @@ bool IconSelectLayer::setup(std::string const& text)
     auto ok = CCMenuItemSpriteExtra::create(ButtonSprite::create("OK"), this, menu_selector(IconSelectLayer::onClose));
     menu->addChildAtPosition(ok, Anchor::Bottom, ccp(0, 45));
 
-    searchBar = FallbackTextInput::create(350.0f / 0.8f, "Search Icon Kits");
+    searchBar = TextInput::create(350.0f / 0.8f, "Search Icon Kits");
     searchBar->setCommonFilter(CommonFilter::Any);
     searchBar->setScale(0.8f);
-    searchBar->setDelegate(this);
+    searchBar->setCallback([this](auto&){
+        textChanged(nullptr);
+    });
     menu->addChildAtPosition(searchBar, Anchor::Top, ccp(0, -75));
 
     auto bg = CCScale9Sprite::create("square02_small.png");

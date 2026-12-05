@@ -2,15 +2,14 @@
 
 #include <Geode/Geode.hpp>
 #include <Geode/ui/TextInput.hpp>
-#include "../FallbackTextInput.hpp"
 #include "../Icon.hpp"
 
-class IconSelectLayer : public geode::Popup, TextInputDelegate
+class IconSelectLayer : public geode::Popup
 {
     protected:
         CCMenuItemToggler* compactToggle = nullptr;
         geode::ScrollLayer* scroll = nullptr;
-        FallbackTextInput* searchBar = nullptr;
+        geode::TextInput* searchBar = nullptr;
         cocos2d::CCLabelBMFont* error = nullptr;
         cocos2d::CCLabelBMFont* error2 = nullptr;
         bool hasAdded = false;

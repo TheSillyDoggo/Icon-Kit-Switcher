@@ -2,13 +2,12 @@
 
 #include <Geode/Geode.hpp>
 #include "Icon.hpp"
-#include "FallbackTextInput.hpp"
 
 class IconCell : public cocos2d::CCLayerColor
 {
     protected:
         Icon* icon = nullptr;
-        FallbackTextInput* name = nullptr;
+        geode::TextInput* name = nullptr;
 
     public:
         static IconCell* create(Icon* icon, int i, bool isLast, bool isCompactMode);

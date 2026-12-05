@@ -79,11 +79,11 @@ bool IconCell::init(Icon* icon, int i, bool isLast, bool compactMode)
 
     this->setAnchorPoint(ccp(0, 0));
 
-    name = FallbackTextInput::create(550, "Icon kit name");
+    name = TextInput::create(550, "Icon kit name");
     name->setScale(0.45f);
     name->setString(icon->name);
     name->setAnchorPoint(ccp(0, 1));
-    name->setTextAlign(TextInputAlign::Left);
+    name->setAlignment(Label::Alignment::Left);
     name->setCallback([this](const std::string& text)
     {
         this->icon->name = text;
